@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6c63ff">
+<title>عالم الأبطال الصغار</title>
+<style>
+:root{--ink:#27304b;--purple:#6c63ff;--pink:#ff72b6;--yellow:#ffd95a;--mint:#66dfc1}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#c8f4ff,#ffe0f1 52%,#fff2b9);min-height:100vh}
+header{padding:22px 16px 16px;text-align:center;background:linear-gradient(120deg,#766bff,#ff83bd);color:white;border-radius:0 0 32px 32px;box-shadow:0 6px 18px #5c4b9b33}
+h1{margin:0;font-size:clamp(25px,6vw,38px);text-shadow:2px 3px #5545ad}header p{margin:8px 0 0;font-size:15px}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.hero{background:#ffffffc9;border:3px solid white;border-radius:25px;padding:16px;text-align:center;box-shadow:0 8px 20px #6755a522}
+.mascots{font-size:38px;letter-spacing:8px}.hero h2{margin:5px 0;color:#5b50d6}.hero p{margin:5px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.tab{padding:13px 6px;border-radius:18px;background:white;color:#5147b8;font-weight:bold;box-shadow:0 4px 0 #d9d3ff}
+.tab.active{background:#6c63ff;color:white;box-shadow:0 4px 0 #4a40c6}
+.panel{background:#ffffffdf;border:3px solid white;border-radius:25px;padding:16px;box-shadow:0 8px 20px #6755a522}
+.panel h2{text-align:center;margin:0 0 12px;color:#5b50d6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:9px}
+.tile{min-height:68px;border-radius:17px;background:linear-gradient(145deg,#fff,#e8e5ff);color:#5147b8;font-size:30px;font-weight:bold;box-shadow:0 4px 0 #c9c2ff;border:2px solid white}
+.tile:active,.choice:active{transform:translateY(2px);box-shadow:0 2px 0 #c9c2ff}
+.tile small{display:block;font-size:11px;color:#6c648e}
+.lesson{text-align:center;padding:16px 8px}
+.big{font-size:clamp(72px,20vw,112px);font-weight:bold;color:#ff5b9e;text-shadow:3px 4px #ffd3e7}
+.emoji{font-size:65px;margin:3px}
+.word{font-size:23px;font-weight:bold;color:#4e48bd}
+.hint{color:#706b88;font-size:14px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.primary,.secondary,.choice{padding:12px 18px;border-radius:16px;font-weight:bold}
+.primary{background:#6c63ff;color:white;box-shadow:0 4px 0 #4a40c6}
+.secondary{background:#ffda62;color:#55451b;box-shadow:0 4px 0 #e9b83d}
+.challenge{text-align:center}
+.question{font-size:22px;font-weight:bold;margin:12px 0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choice{background:#fff0f8;color:#a43e78;border:2px solid #ffd0e7;font-size:25px;min-height:65px}
+.feedback{min-height:30px;text-align:center;font-weight:bold;margin-top:12px;color:#269b75}
+.progress{height:12px;background:#eee8ff;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#6c63ff,#ff72b6);transition:width .3s}
+footer{text-align:center;padding:20px;color:#716b8b;font-size:12px}
+@media(min-width:650px){.tabs{max-width:600px;margin:18px auto}.panel{padding:22px}}
+</style>
+</head>
+<body>
+<header><h1>🌈 عالم الأبطال الصغار 🌈</h1><p>نتعلّم ونلعب ونكسب النجوم ⭐</p></header>
+<main class="wrap">
+<section class="hero"><div class="mascots">🦄 🐻 🚀 🐸</div><h2>أهلاً يا بطل!</h2><p>اختار الحروف أو الأرقام أو ابدأ تحدّي ممتع.</p></section>
+<nav class="tabs">
+<button class="tab active" data-tab="letters">🔤 الحروف</button>
+<button class="tab" data-tab="numbers">🔢 الأرقام</button>
+<button class="tab" data-tab="quiz">🏆 التحديات</button>
+</nav>
+<section class="panel" id="content"></section>
+<footer>صُمّم بحب للأطفال 💜 — تعلّم كل يوم شيئاً جديداً</footer>
+</main>
+<script>
+const letters=[
+['أ','أسد','🦁'],['ب','بطة','🦆'],['ت','تفاحة','🍎'],['ث','ثعلب','🦊'],['ج','جمل','🐪'],['ح','حصان','🐴'],['خ','خروف','🐑'],
+['د','دب','🐻'],['ذ','ذرة','🌽'],['ر','رمان','🍎'],['ز','زهرة','🌸'],['س','سمكة','🐟'],['ش','شمس','☀️'],['ص','صقر','🦅'],
+['ض','ضفدع','🐸'],['ط','طائرة','✈️'],['ظ','ظرف','✉️'],['ع','عنب','🍇'],['غ','غزال','🦌'],['ف','فراشة','🦋'],['ق','قمر','🌙'],
+['ك','كتاب','📘'],['ل','ليمون','🍋'],['م','موز','🍌'],['ن','نحلة','🐝'],['هـ','هلال','🌙'],['و','وردة','🌹'],['ي','يد','✋']
+];
+let tab='letters',index=0,score=0,questionCount=0,currentAnswer=null;
+const content=document.getElementById('content');
+function setTab(t){tab=t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+function render(){
+ if(tab==='letters') renderLetters();
+ if(tab==='numbers') renderNumbers();
+ if(tab==='quiz') renderQuiz();
+}
+function renderLetters(){
+ content.innerHTML=`<h2>🌟 تعلّم الحروف من الألف إلى الياء</h2><div class="grid">${letters.map((x,i)=>`<button class="tile" data-letter="${i}">${x[0]}<small>${x[1]}</small></button>`).join('')}</div><div id="lesson"></div>`;
+ content.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>showLetter(+b.dataset.letter));
+ showLetter(index);
+}
+function showLetter(i){index=i;const x=letters[i];document.getElementById('lesson').innerHTML=`<div class="lesson"><div class="hint">هذا هو حرف</div><div class="big">${x[0]}</div><div class="emoji">${x[2]}</div><div class="word">${x[1]}</div><div class="hint">قل اسم الصورة، ثم كرّر صوت الحرف.</div><div class="actions"><button class="secondary" onclick="showLetter(${(i+letters.length-1)%letters.length})">السابق ◀️</button><button class="primary" onclick="showLetter(${(i+1)%letters.length})">التالي ▶️</button></div></div>`}
+function renderNumbers(){
+ content.innerHTML=`<h2>🎈 تعلّم الأرقام من ١ إلى ٥٠</h2><div class="grid">${Array.from({length:50},(_,i)=>`<button class="tile" data-num="${i+1}">${toArabic(i+1)}</button>`).join('')}</div><div id="numberLesson"></div>`;
+ content.querySelectorAll('[data-num]').forEach(b=>b.onclick=()=>showNumber(+b.dataset.num));
+ showNumber(1);
+}
+function toArabic(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d])}
+function showNumber(n){document.getElementById('numberLesson').innerHTML=`<div class="lesson"><div class="hint">الرقم المختار</div><div class="big" style="color:#5dba9e">${toArabic(n)}</div><div class="emoji">${n<=10?'⭐'.repeat(n):'🎉'}</div><div class="word">${n}</div><div class="actions"><button class="secondary" onclick="showNumber(${Math.max(1,n-1)})">السابق</button><button class="primary" onclick="showNumber(${Math.min(50,n+1)})">التالي</button></div></div>`}
+function renderQuiz(){
+ content.innerHTML=`<h2>🏆 تحدّي الأبطال</h2><div class="challenge"><div>⭐ نقاطك: <b id="score">${score}</b></div><div class="progress"><span id="bar" style="width:${(questionCount%10)*10}%"></span></div><div class="question" id="question"></div><div class="choices" id="choices"></div><div class="feedback" id="feedback">اختر الإجابة الصحيحة!</div><button class="primary" style="margin-top:12px" id="next">سؤال جديد ✨</button></div>`;
+ document.getElementById('next').onclick=newQuestion;newQuestion();
+}
+function newQuestion(){
+ questionCount++;let isLetter=Math.random()<.5;
+ if(isLetter){let item=letters[Math.floor(Math.random()*letters.length)];currentAnswer=item[0];let opts=[currentAnswer];while(opts.length<4){let v=letters[Math.floor(Math.random()*letters.length)][0];if(!opts.includes(v))opts.push(v)}opts.sort(()=>Math.random()-.5);document.getElementById('question').textContent=`ما الحرف الأول في كلمة ${item[1]}؟ ${item[2]}`;drawChoices(opts)}
+ else{let n=1+Math.floor(Math.random()*50);currentAnswer=String(n);let opts=[n];while(opts.length<4){let v=1+Math.floor(Math.random()*50);if(!opts.includes(v))opts.push(v)}opts.sort(()=>Math.random()-.5);document.getElementById('question').textContent=`اختر الرقم ${toArabic(n)}.`;drawChoices(opts.map(String))}
+ document.getElementById('feedback').textContent='فكّر جيداً ثم اختر!';document.getElementById('bar').style.width=((questionCount%10)*10)+'%';
+}
+function drawChoices(opts){const box=document.getElementById('choices');box.innerHTML=opts.map(v=>`<button class="choice">${typeof v==='string'&&v.length===1&&!/\d/.test(v)?v:toArabic(+v)}</button>`).join('');box.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>check(opts[i]))}
+function check(v){const f=document.getElementById('feedback');if(String(v)===String(currentAnswer)){score++;document.getElementById('score').textContent=score;f.textContent='أحسنت! إجابة صحيحة ⭐🎉';f.style.color='#269b75'}else{f.textContent='محاولة جميلة! جرّب سؤالاً جديداً 💪';f.style.color='#d46a8d'}}
+render();
+</script>
+</body></html>
